@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "locale": "zh-TW-demo",
+  "groups": [
+    {
+      "id": "high-rarity",
+      "match": {
+        "mode": "all",
+        "conditions": [
+          { "affixId": "item_rarity", "op": "gte", "value": 30 }
+        ]
+      },
+      "action": "move",
+      "targetRegionId": "tier15-b",
+      "sort": [
+        { "affixId": "item_rarity", "direction": "descending", "selection": "highest" }
+      ],
+      "queryId": "q-high-rarity"
+    },
+    {
+      "id": "everything-else",
+      "match": {
+        "mode": "all",
+        "conditions": []
+      },
+      "action": "move",
+      "targetRegionId": "tier15-a",
+      "sort": [
+        { "affixId": "item_rarity", "direction": "ascending", "selection": "highest" }
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "id": "q-high-rarity",
+      "name": "高稀有度（示例正则，不是游戏原文）",
+      "pattern": "物品稀有度.*[3-9][0-9]%"
+    }
+  ]
+}

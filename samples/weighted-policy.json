@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "locale": "zh-TW-provisional",
+  "criteria": [
+    {
+      "id": "pack-size-25",
+      "affixId": "pack_size",
+      "threshold": 25,
+      "selection": "highest",
+      "queryId": "q-pack-size"
+    },
+    {
+      "id": "waystone-drop-100",
+      "affixId": "waystone_drop",
+      "threshold": 100,
+      "selection": "highest",
+      "queryId": "q-waystone-drop"
+    },
+    {
+      "id": "item-rarity-20",
+      "affixId": "item_rarity",
+      "threshold": 20,
+      "selection": "highest",
+      "queryId": "q-item-rarity"
+    },
+    {
+      "id": "monster-effect-20",
+      "affixId": "monster_effectiveness",
+      "threshold": 20,
+      "selection": "highest",
+      "queryId": "q-monster-effect"
+    }
+  ],
+  "layouts": [
+    {
+      "tier": 15,
+      "targets": [
+        { "hitCount": 4, "regionId": "tier15-hits4" },
+        { "hitCount": 3, "regionId": "tier15-hits3" },
+        { "hitCount": 2, "regionId": "tier15-hits2" },
+        { "hitCount": 1, "regionId": "tier15-hits1" },
+        { "hitCount": 0, "regionId": "tier15-hits0" }
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "id": "q-pack-size",
+      "name": "怪群规模 ≥ 25",
+      "pattern": "怪群大小:.*\\+(2[5-9]|[3-9][0-9]|[0-9]{3,})%"
+    },
+    {
+      "id": "q-waystone-drop",
+      "name": "引路石掉落機率 ≥ 100",
+      "pattern": "換界石掉落機率:.*\\+(10[0-9]|1[1-9][0-9]|[2-9][0-9][0-9]|[0-9]{4,})%"
+    },
+    {
+      "id": "q-item-rarity",
+      "name": "物品稀有度 ≥ 20",
+      "pattern": "物品稀有度:.*\\+([2-9][0-9]|[0-9]{3,})%"
+    },
+    {
+      "id": "q-monster-effect",
+      "name": "怪物效能 ≥ 20",
+      "pattern": "怪物效.{0,2}:.*\\+([2-9][0-9]|[0-9]{3,})%"
+    },
+    {
+      "id": "q-rarity-and-effect",
+      "name": "物品稀有度与怪物效能 ≥ 20（联合搜索）",
+      "pattern": "物品稀有度:.*\\+([2-9][0-9]|[0-9]{3,})% 怪物效.{0,2}:.*\\+([2-9][0-9]|[0-9]{3,})%"
+    }
+  ]
+}

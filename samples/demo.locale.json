@@ -1,0 +1,52 @@
+{
+  "locale": "zh-TW-demo",
+  "kindPattern": "^物品種類:\\s*(?<value>.+)$",
+  "tierPattern": "^階級:\\s*(?<value>\\d+)$",
+  "rarityPattern": "^稀有度:\\s*(?<value>.+)$",
+  "unidentifiedPattern": "^未鑑定$",
+  "mapClasses": [
+    {
+      "id": "waystone",
+      "labels": ["換界石", "引路石"]
+    }
+  ],
+  "rarityLabels": [
+    { "label": "普通", "rarity": "normal" },
+    { "label": "魔法", "rarity": "magic" },
+    { "label": "稀有", "rarity": "rare" },
+    { "label": "傳奇", "rarity": "unique" }
+  ],
+  "ignoredPatterns": [
+    "^-+$",
+    "^物品等級:",
+    "^品質:",
+    "^已汙染$"
+  ],
+  "affixes": [
+    {
+      "id": "item_rarity",
+      "unit": "%",
+      "patterns": ["^物品稀有度:\\s*\\+?(?<value>\\d+(?:\\.\\d+)?)%$"]
+    },
+    {
+      "id": "pack_size",
+      "unit": "%",
+      "patterns": ["^怪物群大小:\\s*\\+?(?<value>\\d+(?:\\.\\d+)?)%$"]
+    },
+    {
+      "id": "waystone_drop",
+      "unit": "%",
+      "patterns": ["^增加\\s*(?<value>\\d+(?:\\.\\d+)?)%\\s*此區域找到的換界石$"]
+    },
+    {
+      "id": "monster_rarity",
+      "unit": "%",
+      "patterns": ["^怪物稀有度:\\s*\\+?(?<value>\\d+(?:\\.\\d+)?)%$"]
+    },
+    {
+      "id": "monster_damage",
+      "unit": "%",
+      "patterns": ["^怪物傷害:\\s*\\+?(?<value>\\d+(?:\\.\\d+)?)%$"]
+    }
+  ]
+}
