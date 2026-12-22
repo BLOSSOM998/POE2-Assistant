@@ -54,6 +54,7 @@
 | `src/Poe2MapSort.Probe` | Windows 上的单物品文本读取探针 |
 | `tests/Poe2MapSort.Core.Tests` | 解析、规则、方案、模拟器和随机布局测试 |
 | `samples` | 明确标注为演示用途的示例配置 |
+| `AGENTS.md` | DSH 项目指令和当前压缩交接 |
 
 ## 运行
 
@@ -82,6 +83,18 @@ dotnet run --project src/Poe2MapSort.Probe -c Release -- `
 ```
 
 启动后切回游戏，把鼠标悬停在一张地图上按 `F8`，程序会读取并解析物品文本。该命令只读取当前悬停的一张地图，详细说明和排错方式见 [Windows 文本读取探针](docs/windows-probe.md)。
+
+## 在 Windows 的 DSH 客户端继续
+
+仓库本身不是 DSH 插件，不需要安装组合包。DSH 的 Workspace 登记和会话列表保存在客户端本机，不随 Git 同步；把仓库根目录作为一个 Workspace 打开后，DSH 会自动读取根目录的 [AGENTS.md](AGENTS.md)，那里有压缩后的项目状态和下一步。当前没有维护 `.dsh/skills` 项目技能。
+
+```powershell
+git clone https://github.com/BLOSSOM998/POE2-Assistant.git
+cd POE2-Assistant
+dotnet test Poe2MapSort.sln
+```
+
+然后在 DSH 客户端里打开这个文件夹并开始新会话。建议第一条消息直接说“阅读 AGENTS.md，按里面的下一步继续”。探针的 Windows 实机验证是新会话首先要做的事。
 
 ## 下一步
 
